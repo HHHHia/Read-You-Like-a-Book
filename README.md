@@ -1,3 +1,3 @@
-# CS-2310-Computer-Programming-Group-Project
+# "First" Year Project
 
 Test
