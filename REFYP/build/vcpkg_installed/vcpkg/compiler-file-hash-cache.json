@@ -1,0 +1,14 @@
+{
+  "D:/64devkit/w64devkit/bin/x86_64-w64-mingw32-g++.exe" : 
+  {
+    "hash" : "f4121f33862ace83c829ad54bb5ecebf780b367b",
+    "size" : 17048,
+    "timestamp" : 1789377738
+  },
+  "D:/64devkit/w64devkit/bin/x86_64-w64-mingw32-gcc.exe" : 
+  {
+    "hash" : "75b15ff5018fd1bd7b4615faf0a345783feb7223",
+    "size" : 17048,
+    "timestamp" : 1789377738
+  }
+}
