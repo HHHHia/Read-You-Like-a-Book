@@ -1,3 +1,1 @@
-# "First" Year Project
-
-Test
+First Year Project

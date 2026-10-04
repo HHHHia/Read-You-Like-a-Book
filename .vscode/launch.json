@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "d:/UUUUse/Study/FYP",
-      "program": "d:/UUUUse/Study/FYP/build/Debug/outDebug",
+      "cwd": "d:/Study/FYP",
+      "program": "d:/Study/FYP/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [

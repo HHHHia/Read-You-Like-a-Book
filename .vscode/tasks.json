@@ -3,13 +3,19 @@
         {
             "type": "cppbuild",
             "label": "C/C++: g++.exe 生成活动文件",
-            "command": "D:\\64devkit\\w64devkit\\bin\\g++.exe",
+            "command": "C:\\raylib\\w64devkit\\bin\\g++.exe",
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
                 "${file}",
+                "-IC:/raylib/raylib/src",
+                "-LC:/raylib/raylib/src",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${workspaceFolder}\\build\\${fileBasenameNoExtension}.exe",
+                "-lraylib",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm"
             ],
             "options": {
                 "cwd": "${fileDirname}"
@@ -21,8 +27,8 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "调试器生成的任务。"
+            "detail": "调试器生成的任务。不要出错啊啊啊啊${cwd}"
         }
     ],
-    "version": "2.0.0"
+    "version": "2.0.0",
 }
