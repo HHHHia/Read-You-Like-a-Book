@@ -47,14 +47,86 @@ most hits so far and plays the counter to it.
 
 **How you are scored**: the result screen shows the **best hit rate** of any model (hits / trials).
 
-The two yardsticks differ: the machine picks by hit count, the result screen scores by percentage — so
-early on it may trust a model that happens to have one hit over the model that is actually right more often.
-
 | Hit rate | Verdict                                              |
 | -------- | ---------------------------------------------------- |
 | ≥ 50%    | `PREDICTABLE. you have a tell.`                      |
 | 40–49%   | `SOMEWHAT READABLE. a pattern is forming.`           |
 | < 40%    | `UNREADABLE. the machine never got a handle on you.` |
+
+## How it works inside
+
+One sentence: **count how the player has been playing into a few tables, then take the largest entry each round.**
+No weights, no training step.
+
+### The five count tables
+
+A player's whole state is one `Profile`: 3 (move counts) + 9 (1st-order transitions) + 27 (2nd-order) + 9
+(after a win) + 9 (after anything else) = 57 integers, plus `rounds`. Each round does one `+= 1`; that is
+how the model gets more accurate.
+
+### Backoff
+
+When a context has too few samples, fall back one level instead of guessing blindly:
+
+`MARKOV-2` → `MARKOV-1` → `FREQUENCY` → `ROCK`
+
+A stripped-down version of backoff in language models. `BASELINE` never falls back: it always says `ROCK`,
+the 33% calibration anchor.
+
+### The meta layer
+
+Every round all five predictors guess and all five are graded (hit +1 / trial +1). The machine trusts the
+one with the most hits so far and plays the counter to its guess — under 0-1 loss that is Follow-the-Leader
+in its plainest form: "most hits" is "fewest mistakes".
+
+### Saving
+
+The `Profile` is serialised as readable text (first line `PROFILE 1`, then one row of counts per line) and
+stored under the player's name. Play again with the same name and the tables are loaded and keep growing —
+"the machine reads you" simply means these 57 counters go up.
+
+## Why there is no machine learning here
+
+| It has                                       | It has not                         |
+| -------------------------------------------- | ---------------------------------- |
+| integer increments and argmax                | neurons, weights, gradients        |
+| online accumulation (updated every round)    | a dataset, offline training        |
+| one table of 57 integers                     | an ML framework, GPU, model files  |
+
+It learns in the online-learning sense — adapting to an opponent who changes — not in the deep-learning
+sense. That is the point of the demo: reading you does not require model capacity.
+
+## Measured numbers
+
+Three fixed behaviours in `tests/test_core.cpp`, 300 rounds each:
+
+| Player behaviour                | Best model            | Hit rate      |
+| ------------------------------- | --------------------- | ------------- |
+| fixed R→P→S cycle               | MARKOV-1 / 2 / REACT  | 298/300 = 99% |
+| win and repeat, lose and shift  | REACT                 | 292/300 = 97% |
+| uniform random                  | BASELINE              | 106/300 = 35% |
+
+Why 35% and not 33% for the random player? At n=300 the standard error is about 2.7 points, so the 2σ band
+around 33% is 28–39% — random play sits inside the noise, while 97–99% is nowhere near it.
+
+## Implementation notes
+
+- **Layering**: `core.cpp` does not include raylib. All five predictors, save/load and leaderboard ordering
+  are covered by a console test (2 s, no window, no GPU); the graphics layer only renders and reads input.
+- **Dependency-level debugging**: here `DirectInput8Create` returns `E_FAIL`; GLFW treats that as fatal, and
+  raylib then reads the leftover GLFW error through `glfwGetError(NULL)` and concludes the OpenGL context
+  never became current. The patch and rebuild steps are in `third_party/PATCH.md`.
+- **Header hygiene**: `<windows.h>` macros (`Rectangle`, `CloseWindow`, `DrawText`) collide with raylib's
+  names, so Windows API calls live only in `win_util.cpp`.
+- **Observability without a console**: `-mwindows` gives no stdout, so raylib's trace callback writes
+  `run.log` and a fatal error pops a MessageBox.
+
+## Known trade-offs
+
+1. The trusted model is picked by **hit count**, the score is a **hit rate**: early on a model with 1/1
+   beats one with 30/50, so the first rounds are not accurate. A rate with Laplace smoothing would help.
+2. Quitting with `ESC` mid-match does not save; only reaching the result screen writes to disk.
+3. Counts never decay, so old habits keep outweighing new behaviour — there is no time discount.
 
 ## Where the data lives
 
