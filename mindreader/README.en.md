@@ -19,7 +19,7 @@ Double-click `mindreader.exe` in this folder (or run `mindreader.exe` from a she
 | Screen      | Controls                                                       |
 | ----------- | -------------------------------------------------------------- |
 | Title       | `ENTER` to start                                               |
-| Name        | type a name (≤18 chars, no `,`), `ENTER` to confirm            |
+| Name        | type a name (≤18 chars, ASCII letters, digits and symbols only, no `,`), `ENTER` to confirm |
 | Play        | `R` / `P` / `S`, or click one of the three buttons on the left |
 | Result      | `ENTER` play again　`L` leaderboard　`ESC` quit                |
 | Leaderboard | `ESC` back to result                                           |
@@ -42,10 +42,13 @@ Double-click `mindreader.exe` in this folder (or run `mindreader.exe` from a she
 | MARKOV-2  | it depends on your last two                 | most common move after "played X then Y"                             |
 | REACT     | winning and losing bring out different yous | counted separately for "after X and won" / "after X and did not win" |
 
-**How the machine moves**: each round every model makes a guess; the machine picks one of them to go by
-and plays the counter to it.
+**How the machine moves**: each round every model makes a guess; the machine goes by the one with the
+most hits so far and plays the counter to it.
 
 **How you are scored**: the result screen shows the **best hit rate** of any model (hits / trials).
+
+The two yardsticks differ: the machine picks by hit count, the result screen scores by percentage — so
+early on it may trust a model that happens to have one hit over the model that is actually right more often.
 
 | Hit rate | Verdict                                              |
 | -------- | ---------------------------------------------------- |
@@ -59,7 +62,7 @@ and plays the counter to it.
 | ------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------- |
 | `data/players/<name>.txt` | that player's full count matrices (`PROFILE 1` format), carried across matches and never reset | only once, on the result screen   |
 | `data/leaderboard.csv`    | `name,best hit percent,total rounds`, sorted by hit rate                                       | updated at the end of every match |
-| `run.log`                 | raylib log of the most recent launch                                                           | **rewritten on every launch**     |
+| `run.log`                 | raylib log of the most recent launch (generated at runtime, not in the repo)                 | **rewritten on every launch**     |
 | `data/`, `data/players/`  | created on first run                                                                           | —                                 |
 
 To start over from scratch: close the game and delete `data/players/<your name>.txt`.

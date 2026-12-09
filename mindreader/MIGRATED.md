@@ -1,7 +1,7 @@
 # 归档说明
 
 本目录原本位于 OrbDuel 仓库的 `legacy-mindreader/`（从未被追踪），
-2026-12-10 迁出为独立仓库，同日并入 FYP 仓库的 `mindreader/` 子目录。
+2026-12-10 迁入本仓库（FYP）的 `mindreader/` 子目录，作为独立子项目存档。
 
 ## 这是什么
 
@@ -14,10 +14,10 @@
 - 构建：`build.bat`（raylib）
 - 测试：`build_test.bat` → `tests/test_core.cpp`
 
-## 为什么独立出来
+## 为什么从 OrbDuel 分出来
 
 OrbDuel 已定为 **C++ 冻结版本**：后续玩法与内容迁往 Godot 重写。
-本程序与 OrbDuel 无代码依赖，作为独立的早期项目存档保留。
+本程序与 OrbDuel 无代码依赖，作为早期项目单独存档，现挂在本仓库的 `mindreader/` 下。
 
 ## 与 OrbDuel 的关系
 

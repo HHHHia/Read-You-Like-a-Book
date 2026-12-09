@@ -1,4 +1,4 @@
-# 预编译静态库 2.9 MB，可由 third_party/raylib-6.2-patched 的头文件重建，不入库
+# 预编译静态库 2.9 MB，仓库里只留头文件；要拿到它，按 third_party/PATCH.md 用 raylib 源码重建
 third_party/raylib-6.2-patched/lib/*.a
 
 # 构建产物

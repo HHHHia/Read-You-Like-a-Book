@@ -9,7 +9,7 @@
 3. 从项目根目录的 `build` 文件夹运行同名 `.exe`。
 4. 每次只构建一个示例。每个文件有自己的 `main()`，不要把所有示例一起链接。
 
-当前 VS Code 配置使用 `C:\raylib\w64devkit\bin\g++.exe`，并从 `C:\raylib\raylib\src` 查找 raylib。如果你的 raylib 安装位置不同，需要同步调整 `.vscode/tasks.json` 和 `.vscode/c_cpp_properties.json`。
+当前 VS Code 配置假定 raylib 和 w64devkit 装在一起：`.vscode/tasks.json` 和 `.vscode/c_cpp_properties.json` 里各写了一次 `g++` 路径和 `raylib/src` 路径。你的装在别处，改这两处就行。
 
 ## 学习路线
 
