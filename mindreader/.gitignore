@@ -1,0 +1,20 @@
+# 预编译静态库 2.9 MB，可由 third_party/raylib-6.2-patched 的头文件重建，不入库
+third_party/raylib-6.2-patched/lib/*.a
+
+# 构建产物
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exe.tmp
+build/
+out/
+tests/*.exe
+
+# 运行日志：每次启动重写，内含本机路径，不入库
+run.log
+*.log.tmp
+
+# 测试临时文件
+_profile_test.txt
+_board_test.csv
